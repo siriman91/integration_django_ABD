@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Confirmer la suppression ?</h1>
+<p>Voulez-vous vraiment supprimer {{ equipement.designation }} ?</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Oui, supprimer</button> <a href="{% url 'equipement_list' %}" class="btn btn-secondary">Annuler</a></form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Tableau de bord</h1><div class="row">
+<div class="col"><div class="card bg-primary text-white p-3"><h3>Total</h3><h2>{{ total }}</h2></div></div>
+<div class="col"><div class="card bg-success text-white p-3"><h3>Disponibles</h3><h2>{{ disponibles }}</h2></div></div>
+<div class="col"><div class="card bg-danger text-white p-3"><h3>En panne</h3><h2>{{ en_panne }}</h2></div></div>
+<div class="col"><div class="card bg-warning p-3"><h3>En maintenance</h3><h2>{{ en_maintenance }}</h2></div></div>
+</div><a href="{% url 'equipement_create' %}" class="btn btn-primary mt-3">Ajouter un équipement</a>
+{% endblock %}
