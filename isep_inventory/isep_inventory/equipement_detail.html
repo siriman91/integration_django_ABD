@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ equipement.designation }}</h1>
+<p><b>Code :</b> {{ equipement.code_inventaire }}</p>
+<p><b>Catégorie :</b> {{ equipement.categorie }}</p>
+<p><b>Marque :</b> {{ equipement.marque }}</p>
+<p><b>Date :</b> {{ equipement.date_acquisition }}</p>
+<p><b>État :</b> {{ equipement.etat }}</p>
+<p><b>Salle :</b> {{ equipement.salle }}</p>
+<a href="{% url 'equipement_list' %}" class="btn btn-secondary">Retour</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Liste des équipements</h1>
+<form method="get" class="row mb-3">
+<input type="text" name="q" placeholder="Rechercher..." class="form-control col" value="{{ request.GET.q }}">
+<select name="categorie" class="form-select col"><option value="">Toutes catégories</option><option>Ordinateur</option><option>Imprimante</option><option>Videoprojecteur</option><option>Reseau</option><option>Autre</option></select>
+<select name="etat" class="form-select col"><option value="">Tous états</option><option>Disponible</option><option>En panne</option><option>En maintenance</option></select>
+<button class="btn btn-primary col">Rechercher</button>
+</form>
+{% if equipements %}
+<table class="table table-striped"><tr><th>Code</th><th>Désignation</th><th>Catégorie</th><th>État</th><th>Salle</th><th>Actions</th></tr>
+{% for e in equipements %}<tr><td>{{ e.code_inventaire }}</td><td>{{ e.designation }}</td><td>{{ e.categorie }}</td><td>{{ e.etat }}</td><td>{{ e.salle }}</td>
+<td><a href="{% url 'equipement_detail' e.pk %}" class="btn btn-sm btn-info">Voir</a> <a href="{% url 'equipement_update' e.pk %}" class="btn btn-sm btn-warning">Modifier</a> <a href="{% url 'equipement_delete' e.pk %}" class="btn btn-sm btn-danger">Supprimer</a></td></tr>{% endfor %}
+</table>
+{% else %}<p class="alert alert-warning">Aucun équipement ne correspond.</p>{% endif %}
+{% endblock %}
